@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz Islami - PAI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #0f766e;
+    --green-dark: #064e3b;
+    --green-light: #14b8a6;
+    --gold: #f59e0b;
+    --gold-light: #fbbf24;
+    --cream: #fffdf5;
+    --text: #18332f;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(20,184,166,.22), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(245,158,11,.20), transparent 28%),
+        linear-gradient(135deg, #ecfdf5, #f0fdfa, #fffbeb);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+/* Ornamen background */
+
+body::before {
+    content: "☪";
+    position: fixed;
+    font-size: 280px;
+    color: rgba(15,118,110,.035);
+    top: -90px;
+    left: -50px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+body::after {
+    content: "✦";
+    position: fixed;
+    font-size: 260px;
+    color: rgba(245,158,11,.05);
+    bottom: -100px;
+    right: -30px;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================
+   START SCREEN
+===================================== */
+
+.start-screen {
+    text-align: center;
+    padding: 45px 35px;
+
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(15,118,110,.12);
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px rgba(6,78,59,.12),
+        0 5px 20px rgba(0,0,0,.04);
+
+    backdrop-filter: blur(15px);
+
+    animation: fadeUp .7s ease;
+}
+
+.islamic-symbol {
+    width: 105px;
+    height: 105px;
+    margin: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 58px;
+
+    color: white;
+
+    background:
+        linear-gradient(135deg,
+        var(--green),
+        var(--green-light));
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 12px 30px rgba(15,118,110,.25),
+        0 0 0 10px rgba(15,118,110,.06);
+}
+
+.start-screen h1 {
+    margin-top: 25px;
+
+    font-size: clamp(35px, 7vw, 58px);
+    font-weight: 900;
+
+    color: var(--green-dark);
+}
+
+.start-screen h1 span {
+    color: var(--gold);
+}
+
+.subtitle {
+    margin-top: 10px;
+
+    color: #64827c;
+
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.arabic {
+    margin-top: 22px;
+
+    font-size: 30px;
+    color: var(--green-dark);
+
+    direction: rtl;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 14px;
+
+    margin: 30px 0;
+}
+
+.feature {
+    padding: 18px 10px;
+
+    background: #f0fdfa;
+
+    border: 1px solid #ccfbf1;
+
+    border-radius: 17px;
+}
+
+.feature-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.feature span {
+    font-size: 13px;
+    color: #53716b;
+}
+
+.start-btn {
+    border: none;
+
+    padding: 17px 42px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--green-dark),
+            var(--green)
+        );
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(6,78,59,.25);
+
+    transition: .2s;
+}
+
+.start-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(6,78,59,.35);
+}
+
+
+/* =====================================
+   QUIZ
+===================================== */
+
+.quiz-screen {
+    display: none;
+
+    padding: 25px;
+
+    background: rgba(255,255,255,.9);
+
+    border: 1px solid rgba(15,118,110,.12);
+
+    border-radius: 26px;
+
+    box-shadow:
+        0 25px 70px rgba(6,78,59,.12);
+
+    backdrop-filter: blur(15px);
+
+    animation: fadeUp .5s ease;
+}
+
+.quiz-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.question-number {
+    color: #69827c;
+    font-size: 14px;
+}
+
+.question-number strong {
+    color: var(--green-dark);
+    font-size: 20px;
+}
+
+.timer {
+    min-width: 70px;
+
+    padding: 9px 14px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    color: var(--green-dark);
+
+    background: #ecfdf5;
+
+    border: 1px solid #a7f3d0;
+
+    font-weight: bold;
+}
+
+.timer.warning {
+    color: #b91c1c;
+
+    background: #fef2f2;
+
+    border-color: #fecaca;
+
+    animation: pulse .6s infinite;
+}
+
+
+/* Progress */
+
+.progress-container {
+    width: 100%;
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #e5e7eb;
+
+    margin-bottom: 23px;
+}
+
+.progress {
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--green-light),
+            var(--gold)
+        );
+
+    transition: width .4s ease;
+}
+
+
+/* Stats */
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.stat {
+    font-size: 12px;
+    color: #78908a;
+}
+
+.stat strong {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--green-dark);
+
+    font-size: 17px;
+}
+
+.streak strong {
+    color: var(--gold);
+}
+
+
+/* Question */
+
+.question-card {
+    text-align: center;
+
+    padding: 32px 22px;
+
+    margin-bottom: 18px;
+
+    border-radius: 21px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0fdfa,
+            #fffdf5
+        );
+
+    border: 1px solid #d1fae5;
+}
+
+.category {
+    display: inline-block;
+
+    padding: 7px 14px;
+
+    margin-bottom: 15px;
+
+    border-radius: 20px;
+
+    color: var(--green);
+
+    background: #ccfbf1;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.question-card h2 {
+    font-size: clamp(23px,5vw,36px);
+
+    line-height: 1.45;
+
+    color: #123b34;
+}
+
+.question-card .arabic-question {
+    display: block;
+
+    margin-top: 15px;
+
+    font-size: 26px;
+
+    direction: rtl;
+
+    color: var(--green);
+}
+
+
+/* Answers */
+
+.answers {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 13px;
+}
+
+.answer {
+    border: 1px solid #dbe7e4;
+
+    background: white;
+
+    padding: 17px;
+
+    border-radius: 15px;
+
+    color: #34534d;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    border-color: var(--green-light);
+
+    background: #f0fdfa;
+
+    box-shadow: 0 7px 20px rgba(15,118,110,.1);
+}
+
+.answer .letter {
+    display: inline-flex;
+
+    width: 33px;
+    height: 33px;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 9px;
+
+    border-radius: 9px;
+
+    color: var(--green);
+
+    background: #ecfdf5;
+}
+
+.answer.correct {
+    color: #047857;
+
+    border-color: #34d399;
+
+    background: #ecfdf5;
+}
+
+.answer.correct .letter {
+    background: #10b981;
+    color: white;
+}
+
+.answer.wrong {
+    color: #b91c1c;
+
+    border-color: #f87171;
+
+    background: #fef2f2;
+}
+
+.answer.wrong .letter {
+    background: #ef4444;
+    color: white;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+
+/* Next */
+
+.next-btn {
+    display: none;
+
+    width: 100%;
+
+    margin-top: 17px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--green-dark),
+            var(--green)
+        );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.next-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   RESULT
+===================================== */
+
+.result-screen {
+    display: none;
+
+    text-align: center;
+
+    padding: 45px 30px;
+
+    background: rgba(255,255,255,.9);
+
+    border-radius: 28px;
+
+    border: 1px solid rgba(15,118,110,.12);
+
+    box-shadow:
+        0 25px 70px rgba(6,78,59,.12);
+
+    animation: fadeUp .6s ease;
+}
+
+.result-icon {
+    font-size: 75px;
+
+    animation: float 2s infinite ease-in-out;
+}
+
+.result-screen h1 {
+    margin-top: 12px;
+
+    color: var(--green-dark);
+
+    font-size: 40px;
+}
+
+.result-message {
+    margin-top: 8px;
+
+    color: #6b837d;
+}
+
+.score-circle {
+    --score: 0%;
+
+    width: 180px;
+    height: 180px;
+
+    margin: 30px auto;
+
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            white 59%,
+            transparent 60%
+        ),
+
+        conic-gradient(
+            var(--green) var(--score),
+            #e5e7eb 0
+        );
+
+    box-shadow:
+        0 10px 35px rgba(15,118,110,.15);
+}
+
+.score-circle strong {
+    font-size: 42px;
+
+    color: var(--green-dark);
+}
+
+.score-circle span {
+    color: #8a9b97;
+    font-size: 13px;
+}
+
+.result-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.result-stat {
+    padding: 17px 8px;
+
+    border-radius: 15px;
+
+    background: #f0fdfa;
+}
+
+.result-stat strong {
+    display: block;
+
+    font-size: 24px;
+
+    color: var(--green-dark);
+
+    margin-bottom: 5px;
+}
+
+.result-stat span {
+    font-size: 11px;
+
+    color: #718681;
+}
+
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes pulse {
+
+    50% {
+        transform: scale(1.06);
+    }
+
+}
+
+@keyframes float {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .start-screen,
+    .quiz-screen,
+    .result-screen {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .question-card {
+        padding: 25px 15px;
+    }
+
+    .result-stats {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .islamic-symbol {
+        width: 85px;
+        height: 85px;
+        font-size: 45px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ==================================
+     START
+================================== -->
+
+<section class="start-screen" id="startScreen">
+
+    <div class="islamic-symbol">
+        ☪
+    </div>
+
+    <h1>
+        Quiz <span>Islami</span>
+    </h1>
+
+    <p class="subtitle">
+        Uji pengetahuan Pendidikan Agama Islam<br>
+        dan tingkatkan wawasan keislamanmu.
+    </p>
+
+    <div class="arabic">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">📖</div>
+            <span>Pengetahuan Islam</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⏱️</div>
+            <span>15 Detik / Soal</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🏆</div>
+            <span>Raih Skor Tertinggi</span>
+        </div>
+
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">
+        🚀 MULAI QUIZ
+    </button>
+
+</section>
+
+
+<!-- ==================================
+     QUIZ
+================================== -->
+
+<section class="quiz-screen" id="quizScreen">
+
+    <div class="quiz-top">
+
+        <div class="question-number">
+            SOAL
+            <strong id="questionNumber">1</strong>
+            / 10
+        </div>
+
+        <div class="timer" id="timer">
+            15
+        </div>
+
+    </div>
+
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+            SKOR
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat streak">
+            🔥 STREAK
+            <strong id="streak">0</strong>
+        </div>
+
+        <div class="stat">
+            BENAR
+            <strong id="correctCount">0</strong>
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="category" id="category">
+            Al-Qur'an
+        </div>
+
+        <h2 id="question">
+            Apa kitab suci umat Islam?
+        </h2>
+
+        <span
+            class="arabic-question"
+            id="arabicQuestion">
+        </span>
+
+    </div>
+
+
+    <div class="answers" id="answers"></div>
+
+
+    <button
+        class="next-btn"
+        id="nextBtn"
+        onclick="nextQuestion()">
+
+        SOAL BERIKUTNYA →
+    </button>
+
+</section>
+
+
+<!-- ==================================
+     RESULT
+================================== -->
+
+<section class="result-screen" id="resultScreen">
+
+    <div class="result-icon" id="resultIcon">
+        🏆
+    </div>
+
+    <h1 id="resultTitle">
+        Quiz Selesai!
+    </h1>
+
+    <p class="result-message" id="resultMessage">
+        Alhamdulillah, kamu sudah menyelesaikan quiz.
+    </p>
+
+
+    <div class="score-circle" id="scoreCircle">
+
+        <strong id="finalScore">
+            0
+        </strong>
+
+        <span>
+            POIN
+        </span>
+
+    </div>
+
+
+    <div class="result-stats">
+
+        <div class="result-stat">
+
+            <strong id="finalCorrect">
+                0
+            </strong>
+
+            <span>
+                JAWABAN BENAR
+            </span>
+
+        </div>
+
+
+        <div class="result-stat">
+
+            <strong id="finalWrong">
+                0
+            </strong>
+
+            <span>
+                JAWABAN SALAH
+            </span>
+
+        </div>
+
+
+        <div class="result-stat">
+
+            <strong id="finalAccuracy">
+                0%
+            </strong>
+
+            <span>
+                AKURASI
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="start-btn"
+        onclick="restartQuiz()">
+
+        🔄 MAIN LAGI
+
+    </button>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =====================================
+   DATA SOAL
+===================================== */
+
+const questions = [
+
+    {
+        category: "Al-Qur'an",
+        question: "Apa kitab suci umat Islam?",
+        arabic: "القرآن الكريم",
+        answers: [
+            "Al-Qur'an",
+            "Taurat",
+            "Injil",
+            "Zabur"
+        ],
+        correct: 0
+    },
+
+    {
+        category: "Rukun Islam",
+        question: "Ada berapa jumlah Rukun Islam?",
+        arabic: "أَرْكَانُ الإِسْلَامِ",
+        answers: [
+            "3",
+            "4",
+            "5",
+            "6"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "Rukun Iman",
+        question: "Beriman kepada malaikat termasuk Rukun Iman yang ke...",
+        arabic: "الإِيمَانُ بِالْمَلَائِكَةِ",
+        answers: [
+            "Pertama",
+            "Kedua",
+            "Ketiga",
+            "Keempat"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "Shalat",
+        question: "Berapa kali umat Islam wajib melaksanakan shalat dalam sehari?",
+        arabic: "الصَّلَاةُ",
+        answers: [
+            "3 kali",
+            "4 kali",
+            "5 kali",
+            "6 kali"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "Puasa",
+        question: "Puasa wajib bagi umat Islam dilaksanakan pada bulan...",
+        arabic: "رَمَضَانُ",
+        answers: [
+            "Muharram",
+            "Rajab",
+            "Sya'ban",
+            "Ramadan"
+        ],
+        correct: 3
+    },
+
+    {
+        category: "Nabi",
+        question: "Siapakah nabi dan rasul terakhir?",
+        arabic: "مُحَمَّدٌ رَسُولُ اللهِ",
+        answers: [
+            "Nabi Musa AS",
+            "Nabi Isa AS",
+            "Nabi Muhammad SAW",
+            "Nabi Ibrahim AS"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "Shalat",
+        question: "Shalat Maghrib terdiri dari berapa rakaat?",
+        arabic: "صَلَاةُ الْمَغْرِبِ",
+        answers: [
+            "2 rakaat",
+            "3 rakaat",
+            "4 rakaat",
+            "5 rakaat"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "Akhlak",
+        question: "Perilaku berkata sesuai dengan kenyataan disebut...",
+        arabic: "الصِّدْقُ",
+        answers: [
+            "Sabar",
+            "Syukur",
+            "Jujur",
+            "Tawakal"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "Zakat",
+        question: "Zakat yang wajib dikeluarkan menjelang Idul Fitri disebut...",
+        arabic: "زَكَاةُ الْفِطْرِ",
+        answers: [
+            "Zakat mal",
+            "Zakat fitrah",
+            "Sedekah",
+            "Wakaf"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "Haji",
+        question: "Ibadah haji dilaksanakan di kota...",
+        arabic: "مَكَّةُ الْمُكَرَّمَةُ",
+        answers: [
+            "Madinah",
+            "Makkah",
+            "Kairo",
+            "Baghdad"
+        ],
+        correct: 1
+    }
+
+];
+
+
+/* =====================================
+   VARIABLES
+===================================== */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let correctCount = 0;
+
+let wrongCount = 0;
+
+let streak = 0;
+
+let timer;
+
+let timeLeft = 15;
+
+let answered = false;
+
+
+/* =====================================
+   START
+===================================== */
+
+function startQuiz() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    correctCount = 0;
+
+    wrongCount = 0;
+
+    streak = 0;
+
+    document.getElementById("startScreen")
+        .style.display = "none";
+
+    document.getElementById("resultScreen")
+        .style.display = "none";
+
+    document.getElementById("quizScreen")
+        .style.display = "block";
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   LOAD QUESTION
+===================================== */
+
+function loadQuestion() {
+
+    clearInterval(timer);
+
+    answered = false;
+
+    const q =
+        questions[currentQuestion];
+
+
+    document.getElementById("questionNumber")
+        .textContent =
+        currentQuestion + 1;
+
+
+    document.getElementById("category")
+        .textContent =
+        q.category;
+
+
+    document.getElementById("question")
+        .textContent =
+        q.question;
+
+
+    document.getElementById("arabicQuestion")
+        .textContent =
+        q.arabic;
+
+
+    document.getElementById("progress")
+        .style.width =
+        ((currentQuestion / questions.length) * 100) + "%";
+
+
+    const answers =
+        document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+
+    q.answers.forEach((answer,index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "answer";
+
+
+        button.innerHTML = `
+            <span class="letter">
+                ${String.fromCharCode(65 + index)}
+            </span>
+
+            ${answer}
+        `;
+
+
+        button.onclick = function() {
+
+            selectAnswer(
+                index,
+                button
+            );
+
+        };
+
+
+        answers.appendChild(button);
+
+    });
+
+
+    updateStats();
+
+    startTimer();
+
+}
+
+
+/* =====================================
+   TIMER
+===================================== */
+
+function startTimer() {
+
+    timeLeft = 15;
+
+    const timerElement =
+        document.getElementById("timer");
+
+
+    timerElement.textContent =
+        timeLeft;
+
+
+    timerElement.classList.remove(
+        "warning"
+    );
+
+
+    timer = setInterval(() => {
+
+        timeLeft--;
+
+        timerElement.textContent =
+            timeLeft;
+
+
+        if (timeLeft <= 5) {
+
+            timerElement.classList.add(
+                "warning"
+            );
+
+        }
+
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            timeOut();
+
+        }
+
+    },1000);
+
+}
+
+
+/* =====================================
+   TIME OUT
+===================================== */
+
+function timeOut() {
+
+    if(answered) return;
+
+    answered = true;
+
+    wrongCount++;
+
+    streak = 0;
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+
+    buttons.forEach((button,index) => {
+
+        button.disabled = true;
+
+        if(index === q.correct) {
+
+            button.classList.add(
+                "correct"
+            );
+
+        }
+
+    });
+
+
+    document.getElementById("nextBtn")
+        .style.display = "block";
+
+
+    updateStats();
+
+}
+
+
+/* =====================================
+   ANSWER
+===================================== */
+
+function selectAnswer(index,button) {
+
+    if(answered) return;
+
+    answered = true;
+
+    clearInterval(timer);
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+
+    buttons.forEach(btn => {
+
+        btn.disabled = true;
+
+    });
+
+
+    if(index === q.correct) {
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        correctCount++;
+
+        streak++;
+
+
+        /*
+         * 100 poin dasar
+         * +25 poin setiap streak
+         * +5 poin untuk setiap detik tersisa
+         */
+
+        let points =
+            100 +
+            ((streak - 1) * 25) +
+            (timeLeft * 5);
+
+
+        score += points;
+
+
+    } else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        buttons[q.correct]
+            .classList.add(
+                "correct"
+            );
+
+
+        wrongCount++;
+
+        streak = 0;
+
+    }
+
+
+    updateStats();
+
+
+    document.getElementById("nextBtn")
+        .style.display = "block";
+
+}
+
+
+/* =====================================
+   NEXT
+===================================== */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if(
+        currentQuestion >=
+        questions.length
+    ) {
+
+        showResult();
+
+        return;
+
+    }
+
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   UPDATE STATS
+===================================== */
+
+function updateStats() {
+
+    document.getElementById("score")
+        .textContent =
+        score.toLocaleString("id-ID");
+
+
+    document.getElementById("streak")
+        .textContent =
+        streak;
+
+
+    document.getElementById("correctCount")
+        .textContent =
+        correctCount;
+
+}
+
+
+/* =====================================
+   RESULT
+===================================== */
+
+function showResult() {
+
+    clearInterval(timer);
+
+
+    document.getElementById("quizScreen")
+        .style.display = "none";
+
+
+    document.getElementById("resultScreen")
+        .style.display = "block";
+
+
+    const accuracy =
+        Math.round(
+            (correctCount /
+            questions.length) * 100
+        );
+
+
+    document.getElementById("finalScore")
+        .textContent =
+        score.toLocaleString("id-ID");
+
+
+    document.getElementById("finalCorrect")
+        .textContent =
+        correctCount;
+
+
+    document.getElementById("finalWrong")
+        .textContent =
+        wrongCount;
+
+
+    document.getElementById("finalAccuracy")
+        .textContent =
+        accuracy + "%";
+
+
+    document.getElementById("scoreCircle")
+        .style.setProperty(
+            "--score",
+            accuracy + "%"
+        );
+
+
+    const title =
+        document.getElementById(
+            "resultTitle"
+        );
+
+
+    const message =
+        document.getElementById(
+            "resultMessage"
+        );
+
+
+    const icon =
+        document.getElementById(
+            "resultIcon"
+        );
+
+
+    if(accuracy === 100) {
+
+        icon.textContent = "👑";
+
+        title.textContent =
+            "MasyaAllah! Sempurna!";
+
+        message.textContent =
+            "Semua pertanyaan berhasil kamu jawab dengan benar.";
+
+    }
+
+    else if(accuracy >= 80) {
+
+        icon.textContent = "🏆";
+
+        title.textContent =
+            "Alhamdulillah! Hebat!";
+
+        message.textContent =
+            "Pengetahuan agamamu sangat baik. Pertahankan!";
+
+    }
+
+    else if(accuracy >= 60) {
+
+        icon.textContent = "🌟";
+
+        title.textContent =
+            "Bagus!";
+
+        message.textContent =
+            "Kamu sudah cukup baik. Terus belajar dan tingkatkan lagi.";
+
+    }
+
+    else if(accuracy >= 40) {
+
+        icon.textContent = "📚";
+
+        title.textContent =
+            "Terus Belajar!";
+
+        message.textContent =
+            "Jangan menyerah. Belajar sedikit demi sedikit akan membawa hasil.";
+
+    }
+
+    else {
+
+        icon.textContent = "💪";
+
+        title.textContent =
+            "Tetap Semangat!";
+
+        message.textContent =
+            "Jadikan quiz ini sebagai kesempatan untuk belajar lebih banyak.";
+
+    }
+
+}
+
+
+/* =====================================
+   RESTART
+===================================== */
+
+function restartQuiz() {
+
+    document.getElementById("resultScreen")
+        .style.display = "none";
+
+    document.getElementById("quizScreen")
+        .style.display = "block";
+
+    startQuiz();
+
+}
+
+</script>
+
+</body>
+</html>
